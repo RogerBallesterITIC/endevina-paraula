@@ -1,0 +1,601 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+/* =============================================
+   VARIABLES & RESET
+============================================= */
+:root {
+    --bg-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    --accent:        #e94560;
+    --accent-2:      #f5a623;
+    --accent-green:  #4ade80;
+    --accent-purple: #a855f7;
+    --card-bg:       rgba(255,255,255,0.07);
+    --card-border:   rgba(255,255,255,0.14);
+    --text-primary:  #f0f0f0;
+    --text-muted:    #9ca3af;
+    --radius:        18px;
+    --radius-sm:     10px;
+    --shadow-lg:     0 20px 60px rgba(0,0,0,0.5);
+    --player1-active:  #22c55e;
+    --player1-idle:    #374151;
+    --player2-active:  #3b82f6;
+    --player2-idle:    #374151;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    font-size: 14px;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 15% 25%, rgba(233,69,96,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 85% 75%, rgba(168,85,247,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(245,166,35,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Browser tints */
+.firefox { background: linear-gradient(135deg, #2a1a0e 0%, #1a1a2e 100%); }
+.safari  { background: linear-gradient(135deg, #0e1a2a 0%, #0f3460 100%); }
+.edge    { background: linear-gradient(135deg, #0e1a2a 0%, #16213e 100%); }
+.chrome  { background: linear-gradient(135deg, #1a1a0e 0%, #0f3460 100%); }
+
+/* =============================================
+   MAIN CONTAINER
+============================================= */
+.contenidor-joc {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 100vh;
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* =============================================
+   TOP BAR
+============================================= */
+.barra-superior {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Buttons */
+.boto-joc {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+    border: none;
+}
+
+.boto-tornar {
+    background: rgba(255,255,255,0.1);
+    color: var(--text-primary);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    justify-self: start;
+}
+
+.boto-tornar:hover {
+    background: rgba(255,255,255,0.18);
+    transform: translateY(-1px);
+}
+
+.boto-instruccions {
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(168,85,247,0.4);
+}
+
+.boto-instruccions:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(168,85,247,0.55);
+    filter: brightness(1.1);
+}
+
+.boto-comencar {
+    background: linear-gradient(135deg, #e94560, #c72f4b);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(233,69,96,0.45);
+    justify-self: end;
+}
+
+.boto-comencar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(233,69,96,0.6);
+    filter: brightness(1.1);
+}
+
+/* Password zone */
+.idioma {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.idioma label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.idioma input {
+    width: min(100%, 280px);
+    height: 38px;
+    padding: 6px 14px;
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    color: var(--text-primary);
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.idioma input::placeholder {
+    color: rgba(255,255,255,0.3);
+}
+
+.idioma input:focus {
+    border-color: var(--accent-2);
+    background: rgba(255,255,255,0.13);
+}
+
+.icona-ull {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: opacity 0.2s, transform 0.15s;
+    padding: 2px;
+}
+
+.icona-ull:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* =============================================
+   TITLE PANEL
+============================================= */
+.panell-titol {
+    width: 100%;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(14px);
+    padding: 14px 20px;
+    transition: background 0.4s, border-color 0.4s;
+}
+
+.panell-titol h1 {
+    font-size: clamp(26px, 4.5vw, 54px);
+    font-weight: 900;
+    letter-spacing: 0.3em;
+    text-align: center;
+    color: var(--text-primary);
+    text-shadow: 0 0 30px rgba(255,255,255,0.15);
+}
+
+.panell-guanyat {
+    background: linear-gradient(135deg, rgba(34,197,94,0.3), rgba(74,222,128,0.2)) !important;
+    border-color: rgba(74,222,128,0.5) !important;
+    box-shadow: 0 0 40px rgba(74,222,128,0.2);
+}
+
+.panell-guanyat h1 {
+    color: #bbf7d0 !important;
+    text-shadow: 0 0 20px rgba(74,222,128,0.5) !important;
+}
+
+.panell-perdut {
+    background: linear-gradient(135deg, rgba(239,68,68,0.3), rgba(233,69,96,0.2)) !important;
+    border-color: rgba(239,68,68,0.5) !important;
+    box-shadow: 0 0 40px rgba(239,68,68,0.2);
+}
+
+.panell-perdut h1 {
+    color: #fecaca !important;
+    text-shadow: 0 0 20px rgba(239,68,68,0.5) !important;
+}
+
+/* =============================================
+   MAIN PANEL (players + balloon)
+============================================= */
+.panell-principal {
+    position: relative;
+    width: 100%;
+    min-height: 300px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(14px);
+    padding: 12px;
+    overflow: hidden;
+}
+
+/* =============================================
+   PLAYER CARDS
+============================================= */
+.targeta-jugador {
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 10px;
+    width: 21%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 14px 10px;
+    border-radius: 14px;
+    text-align: center;
+    overflow-wrap: anywhere;
+    transition: background 0.35s, border-color 0.35s, box-shadow 0.35s, transform 0.2s;
+    border: 2px solid transparent;
+}
+
+#targeta-jugador2 {
+    left: auto;
+    right: 10px;
+}
+
+/* Active player (turn) */
+.targeta-jugador.actiu {
+    background: linear-gradient(160deg, rgba(34,197,94,0.3), rgba(16,185,129,0.15));
+    border-color: rgba(74,222,128,0.6);
+    box-shadow: 0 0 24px rgba(74,222,128,0.25), inset 0 0 20px rgba(74,222,128,0.08);
+    transform: scale(1.02);
+}
+
+/* Inactive player */
+.targeta-jugador.inactiu {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.1);
+}
+
+.targeta-jugador h2 {
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    margin-bottom: 2px;
+    color: #fff;
+}
+
+.estadistica {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 7px 6px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.2;
+}
+
+.estadistica span {
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+
+.estadistica strong {
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+}
+
+/* =============================================
+   GAME ZONE (balloon)
+============================================= */
+.zona-joc {
+    width: 52%;
+    height: 100%;
+    min-height: 275px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.marc-globus {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    height: 258px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.25);
+    border: 2px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius);
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+.globus {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.globus img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+}
+
+/* =============================================
+   ALPHABET KEYBOARD
+============================================= */
+.alfabet {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(27, minmax(0, 1fr));
+    gap: 5px;
+    padding: 4px 6px;
+}
+
+.alfabet_button {
+    width: 100%;
+    min-width: 0;
+    height: 52px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, #22c55e, #16a34a);
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.2);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+}
+
+.alfabet_button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 16px rgba(34,197,94,0.5);
+    filter: brightness(1.15);
+}
+
+.alfabet_button:active {
+    transform: translateY(0) scale(0.97);
+}
+
+.alfabet_button_invalid {
+    width: 100%;
+    min-width: 0;
+    height: 52px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(239,68,68,0.5);
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    color: rgba(239,68,68,0.6);
+    font-family: 'Nunito', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: not-allowed;
+    transition: none;
+}
+
+/* =============================================
+   MODAL
+============================================= */
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: min(400px, 90vw);
+    margin: 0;
+    padding: 2.4rem;
+    background: #1e1e3f;
+    border: 2px solid rgba(233,69,96,0.6);
+    border-radius: var(--radius);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 40px rgba(233,69,96,0.15);
+    font-family: 'Nunito', sans-serif;
+    text-align: center;
+    z-index: 1000;
+}
+
+.modal[open] {
+    display: flex;
+}
+
+.modal::backdrop {
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(4px);
+}
+
+.modal p {
+    color: #fca5a5;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.modal button {
+    background: linear-gradient(135deg, #e94560, #c72f4b);
+    border: none;
+    border-radius: 50px;
+    padding: 10px 28px;
+    font-size: 15px;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(233,69,96,0.45);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.modal button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(233,69,96,0.6);
+}
+
+/* =============================================
+   DISABLED BUTTONS
+============================================= */
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+}
+
+/* =============================================
+   RESPONSIVE – MEDIUM SCREENS
+============================================= */
+@media (max-width: 1100px) {
+    .contenidor-joc {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .barra-superior {
+        gap: 8px;
+        padding: 8px 10px;
+    }
+
+    .boto-joc {
+        min-height: 38px;
+        padding: 0 12px;
+        font-size: 13px;
+    }
+
+    .idioma label { font-size: 10px; }
+    .idioma input { min-width: 60px; }
+
+    .targeta-jugador {
+        width: 23%;
+        padding: 10px 6px;
+        gap: 7px;
+    }
+
+    .targeta-jugador h2 { font-size: 13px; }
+    .estadistica { font-size: 10px; }
+    .estadistica strong { font-size: 13px; }
+
+    .zona-joc { width: 48%; }
+    .marc-globus { height: 220px; }
+
+    .alfabet_button,
+    .alfabet_button_invalid {
+        height: 40px;
+        font-size: 15px;
+        border-radius: 7px;
+    }
+
+    .panell-titol h1 { letter-spacing: 0.18em; }
+}
+
+/* =============================================
+   RESPONSIVE – SMALL SCREENS
+============================================= */
+@media (max-width: 700px) {
+    .barra-superior {
+        grid-template-columns: auto auto;
+        grid-template-rows: auto auto;
+    }
+
+    .idioma {
+        grid-column: 1 / -1;
+        justify-content: center;
+    }
+
+    .boto-comencar {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+    }
+
+    .targeta-jugador {
+        width: 26%;
+        padding: 8px 4px;
+        gap: 5px;
+    }
+
+    .estadistica strong { font-size: 12px; }
+
+    .alfabet {
+        grid-template-columns: repeat(13, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .alfabet_button,
+    .alfabet_button_invalid {
+        height: 36px;
+        font-size: 13px;
+    }
+}

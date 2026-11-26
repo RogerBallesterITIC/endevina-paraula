@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Començar partida</title>
+    <link rel="stylesheet" href="style-joc.css">
+    <script src="script-joc.js" defer></script>
+</head>
+<body>
+
+    <main class="contenidor-joc">
+
+        <!-- Barra superior -->
+        <header class="barra-superior">
+
+            <a href="#" id="bototornar" class="boto-joc boto-tornar">
+                &lt;&lt; Tornar
+            </a>
+
+            <a href="#" id="botoinstruccions" class="boto-joc boto-instruccions">
+                Instruccions
+            </a>
+
+            <div class="idioma">
+                <label for="selector-idioma" id="idioma">Idioma local</label>
+
+                <input
+                    type="password"
+                    id="contrasenya"
+                    placeholder="Introdueix una paraula"
+                >
+
+                <button class="icona-ull" id="ull">👁️</button>
+            </div>
+
+            <button id="començar" class="boto-joc boto-comencar">
+                Començar partida
+            </button>
+
+        </header>
+
+        <!-- Títol principal -->
+        <section class="panell-titol" >
+            <h1 id="titol">Començar partida</h1>
+        </section>
+
+        <!-- Zona principal del joc -->
+        <section class="panell-principal">
+
+            <!-- Estadístiques del jugador 1 -->
+            <aside class="targeta-jugador" id="targeta-jugador1">
+
+                <h2 id="nom-jugador1">Jugador 1</h2>
+
+                <div class="estadistica">
+                    <span>PUNTS PARTIDA ACTUAL</span>
+                    <strong id="punts-actuals1">0</strong>
+                </div>
+
+                <div class="estadistica">
+                    <span>TOTAL DE PARTIDES</span>
+                    <strong id="total-punts1">0</strong>
+                </div>
+
+                <div class="estadistica">
+                    <span>PARTIDES GUANYADES</span>
+                    <strong id="guanyades1">0</strong>
+                </div>
+
+                <div class="estadistica">
+                    <span>PARTIDA AMB MÉS PUNTS</span>
+                    <strong id="partida1">Tria una partida</strong>
+                </div>
+
+            </aside>
+
+            <!-- Àrea central del joc -->
+            <div class="zona-joc">
+
+                <div class="marc-globus">
+                    <div class="globus">
+                        <img src="#" alt="" id="img-globus">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Estadístiques del jugador 2 -->
+            <aside class="targeta-jugador" id="targeta-jugador2">
+
+                <h2 id="nom-jugador2">Jugador 2</h2>
+
+                <div class="estadistica">
+                    <span>PUNTS PARTIDA ACTUAL</span>
+                    <strong id="punts-actuals2">0</strong>
+                </div>
+
+                <div class="estadistica">
+                    <span>TOTAL DE PARTIDES</span>
+                    <strong id="total-punts2">0</strong>
+                </div>
+
+                <div class="estadistica">
+                    <span>PARTIDES GUANYADES</span>
+                    <strong id="guanyades2">0</strong>
+                </div>
+
+                <div class="estadistica">
+                    <span>PARTIDA AMB MÉS PUNTS</span>
+                    <strong id="partida2">Tria una partida</strong>
+                </div>
+
+            </aside>
+
+        </section>
+
+        <!-- Teclat de l'alfabet -->
+        <div class="alfabet" aria-label="Alfabet" id="alfabet">
+        </div>
+
+        <dialog class="modal" id="modalmissatge">
+            <p id="textModal"></p>
+            <button id="tancarModal" type="button">Tancar</button>
+        </dialog>
+
+    </main>
+
+</body>
+</html>

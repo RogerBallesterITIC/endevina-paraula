@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+/* =============================================
+   BASE
+============================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+    text-align: center;
+    color: #f0f0f0;
+}
+
+/* Background glow */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 30% 40%, rgba(168,85,247,0.15) 0%, transparent 55%),
+        radial-gradient(circle at 70% 60%, rgba(233,69,96,0.10) 0%, transparent 55%);
+    pointer-events: none;
+}
+
+/* =============================================
+   TITLE
+============================================= */
+h1 {
+    font-size: clamp(22px, 5vw, 32px);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    margin-bottom: 28px;
+    background: linear-gradient(90deg, #f9d342, #e94560, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 8px rgba(233,69,96,0.35));
+}
+
+/* =============================================
+   LIST
+============================================= */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 32px 0;
+    max-width: 420px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+li {
+    position: relative;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #e2e8f0;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 12px 16px 12px 48px;
+    text-align: left;
+    transition: background 0.2s;
+}
+
+li:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* Numbered badge instead of a dash */
+li::before {
+    counter-increment: none;
+    content: attr(data-n);
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    background: linear-gradient(135deg, #e94560, #a855f7);
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 900;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+/* Since we can't use JS, use emoji bullets instead */
+li:nth-child(1)::before { content: "1"; }
+li:nth-child(2)::before { content: "2"; }
+li:nth-child(3)::before { content: "3"; }
+li:nth-child(4)::before { content: "4"; }
+li:nth-child(5)::before { content: "5"; }
+li:nth-child(6)::before { content: "6"; }
+li:nth-child(7)::before { content: "7"; }
+li:nth-child(8)::before { content: "8"; }
+
+/* =============================================
+   CLOSE BUTTON
+============================================= */
+#finestra {
+    min-height: 44px;
+    padding: 10px 32px;
+    background: linear-gradient(135deg, #e94560, #c72f4b);
+    border: none;
+    border-radius: 50px;
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    box-shadow: 0 6px 20px rgba(233,69,96,0.5);
+    transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+
+#finestra:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(233,69,96,0.65);
+    filter: brightness(1.1);
+}
+
+#finestra:active {
+    transform: translateY(0);
+}

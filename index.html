@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joc encertar paraula</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <main class="game-setup">
+
+        <h1>Joc encertar paraula</h1>
+
+        <p class="required-note">* Camp obligatori</p>
+
+        <form id="setup-form" novalidate>
+
+            <div class="player-options">
+                <label>
+                    <input type="radio" id="jugador1" name="players" value="1" checked>
+                    1 jugador
+                </label>
+
+                <label>
+                    <input type="radio" id="jugador2" name="players" value="2">
+                    2 jugadors
+                </label>
+            </div>
+            <span id="div1" class="add-div">
+                <div class="name-field" >
+                    <label for="player-name" >
+                        Introdueix el nom del jugador 1:
+                        <span class="required">*</span>
+                    </label>
+
+                    <div class="input-wrap">
+                        <small>
+                            Entre 4 i 14 caràcters: lletres, números i _
+                        </small>
+
+                        <input
+                            type="text"
+                            id="player-name"
+                            name="playerName"
+                            placeholder="Exemple: Anna_23"
+                            pattern="[A-Za-zÀ-ÿ0-9_]+"
+                            required
+                        >
+                        <span class="missatge-error" id="error-jugador1" aria-live="polite"></span>
+                    </div>
+                </div>    
+            </span>
+            
+
+            <span id="div2" class="hide-div">
+                <div class="name-field">
+                <label for="player-name" >
+                    Introdueix el nom del jugador 2:
+                    <span class="required">*</span>
+                </label>
+
+                <div class="input-wrap">
+                    <small>
+                        Entre 4 i 14 caràcters: lletres, números i _
+                    </small>
+
+                    <input
+                        type="text"
+                        id="player-name2"
+                        name="playerName"
+                        placeholder="Exemple: Anna_23"
+                        minlength="4"
+                        maxlength="14"
+                        minlength="4"
+                        maxlength="14"
+                        pattern="[A-Za-zÀ-ÿ0-9_]+"
+                        required
+                    >
+                    <span class="missatge-error" id="error-jugador2" aria-live="polite"></span>
+                </div>
+            </div>
+            </span>
+            
+
+            <section class="info-section">
+                <h2>Puntuació més alta</h2>
+                <p id="puntuacio">No hi ha puntuació actual</p>
+            </section>
+
+            <section class="info-section">
+                <h2>Informació navegador</h2>
+                <p id="browser-info">Chrome</p>
+            </section>
+
+            <section class="info-section">
+                <h2>Idioma del joc</h2>
+                <p id="idioma">ca</p>
+            </section>
+
+            <section class="info-section">
+                <h2>Informació URL</h2>
+                <p id="url-info">http://127.0.0.1:5501</p>
+            </section>
+
+            <div class="actions">
+                <input type="submit" value="Començar partida"></input>
+
+                <button type="button" id="clear-score">
+                    Borrar puntuació
+                </button>
+            </div>
+
+            <p id="message" class="message"></p>
+
+        </form>
+    </main>
+
+</body>
+</html>
